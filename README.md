@@ -1,5 +1,4 @@
 # ESG_application
-# Project Title
 
 > A full-stack web application with a Django REST API backend and a React SPA frontend.
 
