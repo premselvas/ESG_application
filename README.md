@@ -1,128 +1,154 @@
 # ESG_application
-A brief description of what this project does. This repository contains a full‑stack web application with a Django backend and a modern JavaScript/React frontend.
+# Project Title
+
+> A full-stack web application with a Django REST API backend and a React SPA frontend.
+
+![Python](https://img.shields.io/badge/Python-3.11-blue?style=flat-square&logo=python)
+![Django](https://img.shields.io/badge/Django-5.x-092E20?style=flat-square&logo=django)
+![React](https://img.shields.io/badge/React-ES2022-61DAFB?style=flat-square&logo=react)
+![Vite](https://img.shields.io/badge/Vite-bundler-646CFF?style=flat-square&logo=vite)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+
 ---
+
 ## Table of Contents
+
 - [Project Overview](#project-overview)
 - [Tech Stack](#tech-stack)
-- [Installation](#installation)
-  - [Backend (Django)](#backend-django)
-  - [Frontend (React)](#frontend-react)
+- [Prerequisites](#prerequisites)
+- [Backend Setup](#backend-setup)
+- [Frontend Setup](#frontend-setup)
 - [Running the Application](#running-the-application)
 - [Directory Structure](#directory-structure)
 - [Contributing](#contributing)
 - [License](#license)
+
 ---
+
 ## Project Overview
-This application demonstrates a typical **client‑server** architecture:
-- **Backend** – Django REST API (`backend/`), SQLite database, and admin interface.
-- **Frontend** – React SPA (`frontend/src/`) built with Vite/webpack (see `package.json`).
-- **Samples** – Example data and scripts in `samples/`.
+
+This application demonstrates a typical **client-server** architecture:
+
+- **Backend** — Django REST API (`backend/`), SQLite database, and admin interface.
+- **Frontend** — React SPA (`frontend/src/`) built with Vite, proxying API calls to Django.
+- **Samples** — Example datasets and helper scripts in `samples/`.
+
 ---
+
 ## Tech Stack
-|
- Layer 
-|
- Technology 
-|
-|
--------
-|
-------------
-|
-|
- Backend 
-|
- Python 3.11, Django 5.x, Django REST Framework 
-|
-|
- Database 
-|
- SQLite (development), can be swapped for PostgreSQL 
-|
-|
- Frontend 
-|
- JavaScript (ES2022), React, Vite (or Create‑React‑App), CSS Modules 
-|
-|
- DevOps 
-|
- npm scripts, Python virtual environment (
-`venv/`
-), Git 
-|
+
+| Layer | Technology |
+|-------|------------|
+| Backend | Python 3.11, Django 5.x, Django REST Framework |
+| Database | SQLite (dev) — swappable for PostgreSQL |
+| Frontend | JavaScript (ES2022), React, Vite, CSS Modules |
+| Tooling | npm scripts, Python `venv`, Git |
+
 ---
-## Installation
-### Prerequisites
-- **Node.js** (>= 18) and npm
-- **Python** (>= 3.10)
+
+## Prerequisites
+
+Make sure you have the following installed before getting started:
+
+- **Python** >= 3.10
+- **Node.js** >= 18 and **npm**
 - **Git**
-### Backend (Django)
+
+---
+
+## Backend Setup
+
 ```bash
-# Clone the repo (if you haven't already)
+# 1. Clone the repository
 git clone https://github.com/your-username/your-repo.git
 cd intenship_project
-# Create and activate a virtual environment
+
+# 2. Create and activate a virtual environment
 python -m venv venv
-# Windows
-venv\Scripts\activate
-# Linux/macOS
+
+# On Linux / macOS
 source venv/bin/activate
-# Install Python dependencies (if a requirements.txt exists)
+
+# On Windows
+venv\Scripts\activate
+
+# 3. Install Python dependencies
 pip install -r requirements.txt
-# Apply migrations and start the dev server
+
+# 4. Apply migrations and start the dev server
 python backend/manage.py migrate
 python backend/manage.py runserver
 ```
-The API will be available at `http://127.0.0.1:8000/`.
-### Frontend (React)
+
+The API will be available at `http://127.0.0.1:8000/`
+
+---
+
+## Frontend Setup
+
 ```bash
 # From the project root
 cd frontend
-# Install npm dependencies
+
+# Install dependencies
 npm install
+
 # Start the development server
 npm run dev
 ```
-The React app will be served (usually) at `http://localhost:5173/` and proxies API requests to the Django backend.
+
+The React app will be served at `http://localhost:5173/` and proxies API requests to the Django backend.
+
 ---
+
 ## Running the Application
-1. **Start the backend** (as shown above). Keep this terminal open.
-2. **Start the frontend** in a separate terminal.
-3. Open your browser to the frontend URL. The UI will communicate with the backend API.
+
+1. **Start the backend** in one terminal (see [Backend Setup](#backend-setup)).
+2. **Start the frontend** in a second terminal (see [Frontend Setup](#frontend-setup)).
+3. Open your browser at `http://localhost:5173/` — the UI will communicate with the backend automatically.
+
 ---
+
 ## Directory Structure
+
 ```
 intenship_project/
-│   DECISIONS.md
-│   MODEL.md
-│   SOURCES.md
-│   TRADEOFFS.md
-│   README.md   ← (this file)
 │
-├───backend/            # Django project
-│   │   manage.py
-│   │   db.sqlite3
-│   └───emissions/      # app(s) and modules
+├── DECISIONS.md
+├── MODEL.md
+├── SOURCES.md
+├── TRADEOFFS.md
+├── README.md
 │
-├───frontend/           # React SPA
-│   │   package.json
-│   │   package-lock.json
-│   │   .gitignore
-│   ├───public/
-│   └───src/            # source code
+├── backend/               # Django project
+│   ├── manage.py
+│   ├── db.sqlite3
+│   └── emissions/         # App modules
 │
-├───samples/            # Sample data / scripts
+├── frontend/              # React SPA
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── .gitignore
+│   ├── public/
+│   └── src/               # Source code
 │
-└───venv/               # Python virtual environment (not version‑controlled)
+├── samples/               # Example data and scripts
+│
+└── venv/                  # Python virtual environment (not committed)
 ```
+
 ---
+
 ## Contributing
+
 1. Fork the repository.
-2. Create a feature branch (`git checkout -b feature/awesome-feature`).
+2. Create a feature branch: `git checkout -b feature/your-feature-name`
 3. Commit your changes with clear messages.
-4. Push the branch and open a Pull Request.
-5. Ensure both backend and frontend tests (if any) pass.
+4. Push the branch: `git push origin feature/your-feature-name`
+5. Open a Pull Request — ensure all tests pass before requesting review.
+
 ---
+
 ## License
-Specify your license here (e.g., MIT, Apache 2.0). Replace this placeholder with the actual license text or a link to `LICENSE`.
+
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
